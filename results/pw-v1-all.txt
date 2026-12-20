@@ -1,0 +1,9 @@
+
+Running 3 tests using 1 worker
+
+  ok 1 [chromium] › tests_pw\login.spec.ts:12:5 › legacy id locator — demo-v1.html (129ms)
+  ok 2 [chromium] › tests_pw\login.spec.ts:17:5 › AI-healed locator candidate — demo-v1.html (121ms)
+  ok 3 [chromium] › tests_pw\login.spec.ts:22:5 › semantic role locator — demo-v1.html (111ms)
+
+  3 passed (1.4s)
+EXIT_CODE=0

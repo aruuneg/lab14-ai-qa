@@ -92,6 +92,8 @@ The complete outputs are under `results/`:
 The CSS locator is a candidate based on the retained form and submit type; it
 can still break if that structure changes. The semantic locator describes the
 accessible, user-visible button and is preferred for the long-term test.
+All three v1 strategies also pass together in the fresh-clone run recorded in
+`results/pw-v1-all.txt`.
 `prompts/ajil3.md` records the locator recommendation and review. The captured
 prompt was generated during this audit; it does not claim that the original
 CSS candidate came from a separate historical model call.

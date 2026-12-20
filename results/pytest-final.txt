@@ -1,9 +1,62 @@
 ============================= test session starts =============================
-collected 40 items
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Lab14ComplianceClone-20261220\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Lab14ComplianceClone-20261220
+configfile: pyproject.toml
+testpaths: tests_ai, test_check_staff.py
+collecting ... collected 51 items
 
-tests_ai\test_check_data.py ..                                           [  5%]
-tests_ai\test_validators.py ...............                              [ 42%]
-test_check_staff.py .......................                              [100%]
+tests_ai/test_check_data.py::test_clean_twenty_user_rows_have_no_findings PASSED [  1%]
+tests_ai/test_check_data.py::test_wrong_record_count_is_reported_at_header_line PASSED [  3%]
+tests_ai/test_check_data.py::test_missing_email_and_country_are_reported_with_csv_line_numbers PASSED [  5%]
+tests_ai/test_check_data.py::test_email_format_and_case_insensitive_duplicate_are_reported PASSED [  7%]
+tests_ai/test_check_data.py::test_age_outside_open_interval_is_reported[0] PASSED [  9%]
+tests_ai/test_check_data.py::test_age_outside_open_interval_is_reported[120] PASSED [ 11%]
+tests_ai/test_check_data.py::test_age_outside_open_interval_is_reported[-1] PASSED [ 13%]
+tests_ai/test_check_data.py::test_age_interval_boundaries_are_accepted[1] PASSED [ 15%]
+tests_ai/test_check_data.py::test_age_interval_boundaries_are_accepted[119] PASSED [ 17%]
+tests_ai/test_check_data.py::test_non_integer_age_is_reported PASSED     [ 19%]
+tests_ai/test_check_data.py::test_bad_fixture_seeds_each_required_failure_type PASSED [ 21%]
+tests_ai/test_check_data.py::test_unexpected_columns_are_reported PASSED [ 23%]
+tests_ai/test_validators.py::test_email_specification[user@example.com-True] PASSED [ 25%]
+tests_ai/test_validators.py::test_email_specification[user@sub.example.com-True] PASSED [ 27%]
+tests_ai/test_validators.py::test_email_specification[@example.com-False] PASSED [ 29%]
+tests_ai/test_validators.py::test_email_specification[userexample.com-False] PASSED [ 31%]
+tests_ai/test_validators.py::test_email_specification[user@@example.com-False] PASSED [ 33%]
+tests_ai/test_validators.py::test_email_specification[user@example-False] PASSED [ 35%]
+tests_ai/test_validators.py::test_email_specification[a@.com-False] PASSED [ 37%]
+tests_ai/test_validators.py::test_email_specification[user@test.com-False] PASSED [ 39%]
+tests_ai/test_validators.py::test_email_specification[user@TEST.COM-False] PASSED [ 41%]
+tests_ai/test_validators.py::test_email_specification[user@test.com.evil-True] PASSED [ 43%]
+tests_ai/test_validators.py::test_email_specification[user@sub.test.com-True] PASSED [ 45%]
+tests_ai/test_validators.py::test_password_strength_specification[-weak] PASSED [ 47%]
+tests_ai/test_validators.py::test_password_strength_specification[abc1234-weak] PASSED [ 49%]
+tests_ai/test_validators.py::test_password_strength_specification[abc12345-strong] PASSED [ 50%]
+tests_ai/test_validators.py::test_password_strength_specification[abcdefgh-medium] PASSED [ 52%]
+tests_ai/test_validators.py::test_password_strength_specification[12345678-medium] PASSED [ 54%]
+test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [ 56%]
+test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [ 58%]
+test_check_staff.py::test_u2_reused_id_for_another_person_is_found PASSED [ 60%]
+test_check_staff.py::test_u2_same_id_and_same_person_is_not_a_collision PASSED [ 62%]
+test_check_staff.py::test_completeness_finds_required_placeholder PASSED [ 64%]
+test_check_staff.py::test_completeness_finds_documented_placeholder_variants[-] PASSED [ 66%]
+test_check_staff.py::test_completeness_finds_documented_placeholder_variants[0] PASSED [ 68%]
+test_check_staff.py::test_completeness_finds_documented_placeholder_variants[\u043c\u044d\u0434\u044d\u044d\u043b\u044d\u043b \u0431\u0430\u0439\u0445\u0433\u04af\u0439] PASSED [ 70%]
+test_check_staff.py::test_completeness_finds_documented_placeholder_variants[\u0431\u0430\u0439\u0445\u0433\u04af\u0439] PASSED [ 72%]
+test_check_staff.py::test_completeness_allows_empty_optional_fields PASSED [ 74%]
+test_check_staff.py::test_validity_finds_malformed_email_phone_and_future_hire_date PASSED [ 76%]
+test_check_staff.py::test_validity_allows_optional_empty_values_and_valid_room_suffix PASSED [ 78%]
+test_check_staff.py::test_validity_rejects_non_calendar_date PASSED      [ 80%]
+test_check_staff.py::test_validity_rejects_email_with_empty_domain_label PASSED [ 82%]
+test_check_staff.py::test_consistency_finds_latin_name_and_unknown_controlled_value PASSED [ 84%]
+test_check_staff.py::test_consistency_finds_extra_name_spaces PASSED     [ 86%]
+test_check_staff.py::test_consistency_allows_cyrillic_hyphenated_name_and_controls PASSED [ 88%]
+test_check_staff.py::test_accuracy_finds_unknown_unit_and_mismatched_unit_name PASSED [ 90%]
+test_check_staff.py::test_accuracy_accepts_reference_match PASSED        [ 92%]
+test_check_staff.py::test_timeliness_flags_only_dates_before_cutoff PASSED [ 94%]
+test_check_staff.py::test_timeliness_does_not_duplicate_invalid_date_finding PASSED [ 96%]
+test_check_staff.py::test_k_anonymity_returns_only_singleton_combinations PASSED [ 98%]
+test_check_staff.py::test_k_anonymity_has_no_singletons_for_repeated_combinations PASSED [100%]
 
-============================= 40 passed in 0.10s ==============================
+============================= 51 passed in 0.08s ==============================
 EXIT_CODE=0
