@@ -23,7 +23,8 @@ def is_valid_email(email):
     if email.count("@") != 1:
         return False
     local, domain = email.split("@")
-    if not local or "." not in domain:
+    labels = domain.split(".")
+    if not local or len(labels) < 2 or any(not label for label in labels):
         return False
     if domain.casefold() == "test.com":
         return False
