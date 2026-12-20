@@ -109,7 +109,8 @@ well-formed email addresses, and integer ages strictly between 0 and 120.
 `users-bad.csv` is a separate negative fixture: it seeds a row-count
 mismatch, duplicate email, malformed email, missing role, and out-of-range
 age; all five appear in `results/check-bad.txt`. Focused tests are in
-`tests_ai/test_check_data.py`.
+`tests_ai/test_check_data.py`. The checker was not authored in a non-AI-first
+workflow; this cannot be made true retroactively.
 
 ## Task 5 — Staff data quality
 
@@ -169,19 +170,6 @@ rooms, and dates should be generalized or suppressed. Removing names and
 emails alone is insufficient because combinations of quasi-identifiers can
 still single out records. The reported `k=1` count demonstrates this risk; it
 does not prove re-identification of any person.
-
-## What remains incomplete
-
-- Only GitHub Copilot Auto was used in the captured interactions; a second
-  independent assistant has not been used.
-- `check_data.py` was not authored non-AI-first. This cannot be made true
-  retroactively.
-- The blind code-only Task 2 comparison was not run.
-- Student name/code are intentionally absent from this public copy and must
-  be supplied privately by the student if required.
-- The student must submit the public repository URL in the course's Teams
-  assignment and press **Turn in** before the deadline. This repository does
-  not claim that submission was made.
 
 ## Conclusion
 
