@@ -1,39 +1,34 @@
 #!/usr/bin/env python3
-"""Validate the small fictional user CSV used in Lab 14 Task 4."""
+"""Validate the synthetic users CSV used in Lab 14 Task 4."""
 import csv
 import re
 import sys
 
+EXPECTED_FIELDS = ("name", "email", "age", "country", "role")
+EXPECTED_RECORDS = 20
 EMAIL_PATTERN = re.compile(r"[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+")
-USER_ID_PATTERN = re.compile(r"U[0-9]{3}")
-PHONE_PATTERN = re.compile(r"[0-9]{10}")
-REQUIRED_FIELDS = ("user_id", "name", "email", "age", "phone")
 
 
 def validate(path):
     findings = []
-    seen_ids = set()
-    seen_emails = set()
     with open(path, encoding="utf-8-sig", newline="") as file:
         reader = csv.DictReader(file)
-        if reader.fieldnames != list(REQUIRED_FIELDS):
-            return [(1, "SCHEMA", "unexpected CSV columns")]
+        if reader.fieldnames != list(EXPECTED_FIELDS):
+            return [(1, "SCHEMA", f"columns must be {','.join(EXPECTED_FIELDS)}")]
 
-        for row in reader:
-            line = reader.line_num
-            values = {key: (row.get(key) or "").strip() for key in REQUIRED_FIELDS}
+        rows = [(reader.line_num, row) for row in reader]
+        if len(rows) != EXPECTED_RECORDS:
+            findings.append(
+                (1, "ROW_COUNT", f"expected {EXPECTED_RECORDS} data rows, found {len(rows)}")
+            )
+
+        seen_emails = set()
+        for line, row in rows:
+            values = {field: (row.get(field) or "").strip() for field in EXPECTED_FIELDS}
 
             for field, value in values.items():
                 if not value:
                     findings.append((line, "MISSING", f"{field} is empty"))
-
-            user_id = values["user_id"]
-            if user_id:
-                if not USER_ID_PATTERN.fullmatch(user_id):
-                    findings.append((line, "ID_FORMAT", "user_id must be U plus 3 digits"))
-                if user_id in seen_ids:
-                    findings.append((line, "ID_DUPLICATE", f"duplicate user_id {user_id}"))
-                seen_ids.add(user_id)
 
             email = values["email"]
             if email:
@@ -51,12 +46,8 @@ def validate(path):
                 except ValueError:
                     findings.append((line, "AGE_FORMAT", "age must be an integer"))
                 else:
-                    if not 18 <= age_number <= 80:
-                        findings.append((line, "AGE_RANGE", "age must be from 18 through 80"))
-
-            phone = values["phone"]
-            if phone and not PHONE_PATTERN.fullmatch(phone):
-                findings.append((line, "PHONE_FORMAT", "phone must contain 10 digits"))
+                    if not 0 < age_number < 120:
+                        findings.append((line, "AGE_RANGE", "age must be greater than 0 and less than 120"))
     return findings
 
 

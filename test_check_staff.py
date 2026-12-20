@@ -57,7 +57,7 @@ def test_u2_same_id_and_same_person_is_not_a_collision():
 
 def test_completeness_finds_required_placeholder():
     assert check_completeness(rows_of(row(email="  "))) == [
-        (2, "CPL email утгагүй")
+        (2, "C1 email утгагүй")
     ]
 
 
@@ -75,9 +75,9 @@ def test_validity_finds_malformed_email_phone_and_future_hire_date():
         rows_of(row(email="a@example", ext_phone="123", hire_date="2027-01-01"))
     )
     assert found == [
-        (2, "V email формат"),
-        (2, "V ext_phone формат"),
-        (2, "V hire_date ирээдүй"),
+        (2, "V2 email формат"),
+        (2, "V3 ext_phone формат"),
+        (2, "V6 hire_date ирээдүй"),
     ]
 
 
@@ -87,13 +87,13 @@ def test_validity_allows_optional_empty_values_and_valid_room_suffix():
 
 def test_validity_rejects_non_calendar_date():
     assert check_validity(rows_of(row(updated_at="2026-02-30"))) == [
-        (2, "V updated_at формат")
+        (2, "V7 updated_at формат")
     ]
 
 
 def test_validity_rejects_email_with_empty_domain_label():
     assert check_validity(rows_of(row(email="user@.example"))) == [
-        (2, "V email формат")
+        (2, "V2 email формат")
     ]
 
 
@@ -102,8 +102,8 @@ def test_consistency_finds_latin_name_and_unknown_controlled_value():
         rows_of(row(lastname="Smith", education="Магист"))
     )
     assert found == [
-        (2, "C lastname бичлэг"),
-        (2, "C education жагсаалтаас гадуур"),
+        (2, "C2 lastname бичлэг"),
+        (2, "C4 education жагсаалтаас гадуур"),
     ]
 
 
@@ -126,8 +126,8 @@ def test_accuracy_finds_unknown_unit_and_mismatched_unit_name():
         UNITS,
     )
     assert found == [
-        (2, "A unit_id лавлахад байхгүй"),
-        (3, "A unit_name лавлахтай таарахгүй"),
+        (2, "A1 unit_id лавлахад байхгүй"),
+        (3, "A2 unit_name лавлахтай таарахгүй"),
     ]
 
 
@@ -144,7 +144,7 @@ def test_timeliness_flags_only_dates_before_cutoff():
             row(staff_id="S10002", updated_at="2024-09-01"),
         )
     )
-    assert found == [(2, "T updated_at хуучирсан")]
+    assert found == [(2, "T1 updated_at хуучирсан")]
 
 
 def test_timeliness_does_not_duplicate_invalid_date_finding():

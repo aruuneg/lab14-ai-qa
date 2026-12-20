@@ -1,0 +1,7 @@
+FAIL: users-bad.csv has 5 detected issue(s).
+line 1: ROW_COUNT: expected 20 data rows, found 19
+line 6: EMAIL_DUPLICATE: duplicate email user003@example.test
+line 9: EMAIL_FORMAT: email must be one address
+line 12: MISSING: role is empty
+line 15: AGE_RANGE: age must be greater than 0 and less than 120
+EXIT_CODE=1

@@ -1,8 +1,0 @@
-FAIL: users-bad.csv has 6 detected issue(s).
-line 6: ID_DUPLICATE: duplicate user_id U004
-line 9: EMAIL_FORMAT: email must be one address
-line 12: MISSING: name is empty
-line 15: AGE_RANGE: age must be from 18 through 80
-line 18: EMAIL_DUPLICATE: duplicate email user003@example.test
-line 21: PHONE_FORMAT: phone must contain 10 digits
-EXIT_CODE=1

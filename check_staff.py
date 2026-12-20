@@ -72,7 +72,7 @@ def check_completeness(rows):
     for number, row in rows:
         for field in REQUIRED_FIELDS:
             if not _has_value(_value(row, field)):
-                found.append((number, f"CPL {field} утгагүй"))
+                found.append((number, f"C1 {field} утгагүй"))
     return found
 
 
@@ -81,31 +81,31 @@ def check_validity(rows):
     for number, row in rows:
         staff_id = _value(row, "staff_id")
         if _has_value(staff_id) and not re.fullmatch(r"S[0-9]{5}", staff_id):
-            found.append((number, "V staff_id формат"))
+            found.append((number, "V1 staff_id формат"))
 
         email = _value(row, "email")
         if _has_value(email) and not EMAIL_PATTERN.fullmatch(email):
-            found.append((number, "V email формат"))
+            found.append((number, "V2 email формат"))
 
         phone = _value(row, "ext_phone")
         if _has_value(phone) and not re.fullmatch(r"[0-9]{4}", phone):
-            found.append((number, "V ext_phone формат"))
+            found.append((number, "V3 ext_phone формат"))
 
         room = _value(row, "room")
         if _has_value(room) and not ROOM_PATTERN.fullmatch(room):
-            found.append((number, "V room формат"))
+            found.append((number, "V4 room формат"))
 
         hire_date = _value(row, "hire_date")
         if _has_value(hire_date):
             parsed = _iso_date(hire_date)
             if parsed is None:
-                found.append((number, "V hire_date формат"))
+                found.append((number, "V5 hire_date формат"))
             elif parsed > AS_OF:
-                found.append((number, "V hire_date ирээдүй"))
+                found.append((number, "V6 hire_date ирээдүй"))
 
         updated_at = _value(row, "updated_at")
         if _has_value(updated_at) and _iso_date(updated_at) is None:
-            found.append((number, "V updated_at формат"))
+            found.append((number, "V7 updated_at формат"))
     return found
 
 
@@ -115,15 +115,15 @@ def check_consistency(rows):
         for field in ("lastname", "firstname"):
             value = row.get(field) or ""
             if _has_value(value) and not NAME_PATTERN.fullmatch(value):
-                found.append((number, f"C {field} бичлэг"))
+                found.append((number, f"C2 {field} бичлэг"))
 
         job_title = _value(row, "job_title")
         if _has_value(job_title) and job_title not in JOB_TITLES:
-            found.append((number, "C job_title жагсаалтаас гадуур"))
+            found.append((number, "C3 job_title жагсаалтаас гадуур"))
 
         education = _value(row, "education")
         if _has_value(education) and education not in EDUCATION_LEVELS:
-            found.append((number, "C education жагсаалтаас гадуур"))
+            found.append((number, "C4 education жагсаалтаас гадуур"))
     return found
 
 
@@ -134,10 +134,10 @@ def check_accuracy(rows, units):
         if not _has_value(unit_id):
             continue
         if unit_id not in units:
-            found.append((number, "A unit_id лавлахад байхгүй"))
+            found.append((number, "A1 unit_id лавлахад байхгүй"))
             continue
         if _has_value(_value(row, "unit_name")) and _value(row, "unit_name") != units[unit_id]:
-            found.append((number, "A unit_name лавлахтай таарахгүй"))
+            found.append((number, "A2 unit_name лавлахтай таарахгүй"))
     return found
 
 
@@ -149,7 +149,7 @@ def check_timeliness(rows):
             continue
         parsed = _iso_date(value)
         if parsed is not None and parsed < STALE_BEFORE:
-            found.append((number, "T updated_at хуучирсан"))
+            found.append((number, "T1 updated_at хуучирсан"))
     return found
 
 

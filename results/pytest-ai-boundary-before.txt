@@ -1,0 +1,11 @@
+......F.........                                                         [100%]
+================================== FAILURES ===================================
+___________________ test_email_specification[a@.com-False] ____________________
+tests_ai\test_validators.py:23: in test_email_specification
+    assert is_valid_email(email) is expected
+E   AssertionError: assert True is False
+E    +  where True = is_valid_email('a@.com')
+=========================== short test summary info ===========================
+FAILED tests_ai/test_validators.py::test_email_specification[a@.com-False] - ...
+1 failed, 15 passed in 0.05s
+EXIT_CODE=1
