@@ -5,7 +5,7 @@
 
 Running 1 test using 1 worker
 
-  x  1 [chromium] › tests_pw\login.spec.ts:12:5 › legacy id locator — demo-v2.html (10.2s)
+  x  1 [chromium] › tests_pw\login.spec.ts:12:5 › legacy id locator — demo-v2.html (10.1s)
 
 
   1) [chromium] › tests_pw\login.spec.ts:12:5 › legacy id locator — demo-v2.html ───────────────────
@@ -22,7 +22,7 @@ Running 1 test using 1 worker
       15 | });
       16 |
       17 | test(`AI-healed locator candidate — ${DEMO}`, async ({ page }) => {
-        at <redacted-user-profile>/.copilot\repos\lab14-ai-qa\tests_pw\login.spec.ts:14:35
+        at C:\Lab14PublishStage\current\tests_pw\login.spec.ts:14:35
 
     Error Context: test-results\login-legacy-id-locator-—-demo-v2-html-chromium\error-context.md
 

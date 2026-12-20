@@ -1,51 +1,9 @@
 ============================= test session starts =============================
-platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- <redacted-user-profile>/.copilot\repos\lab14-ai-qa\.venv\Scripts\python.exe
-cachedir: .pytest_cache
-rootdir: <redacted-user-profile>/.copilot\repos\lab14-ai-qa
-configfile: pyproject.toml
-testpaths: tests_ai, test_check_staff.py
-collecting ... collected 40 items
+collected 40 items
 
-tests_ai/test_check_data.py::test_clean_user_rows_have_no_findings PASSED [  2%]
-tests_ai/test_check_data.py::test_seeded_row_issues_are_reported PASSED  [  5%]
-tests_ai/test_validators.py::test_email_specification[user@example.com-True] PASSED [  7%]
-tests_ai/test_validators.py::test_email_specification[user@sub.example.com-True] PASSED [ 10%]
-tests_ai/test_validators.py::test_email_specification[@example.com-False] PASSED [ 12%]
-tests_ai/test_validators.py::test_email_specification[userexample.com-False] PASSED [ 15%]
-tests_ai/test_validators.py::test_email_specification[user@@example.com-False] PASSED [ 17%]
-tests_ai/test_validators.py::test_email_specification[user@example-False] PASSED [ 20%]
-tests_ai/test_validators.py::test_email_specification[user@test.com-False] PASSED [ 22%]
-tests_ai/test_validators.py::test_email_specification[user@TEST.COM-False] PASSED [ 25%]
-tests_ai/test_validators.py::test_email_specification[user@test.com.evil-True] PASSED [ 27%]
-tests_ai/test_validators.py::test_email_specification[user@sub.test.com-True] PASSED [ 30%]
-tests_ai/test_validators.py::test_password_strength_specification[-weak] PASSED [ 32%]
-tests_ai/test_validators.py::test_password_strength_specification[abc1234-weak] PASSED [ 35%]
-tests_ai/test_validators.py::test_password_strength_specification[abc12345-strong] PASSED [ 37%]
-tests_ai/test_validators.py::test_password_strength_specification[abcdefgh-medium] PASSED [ 40%]
-tests_ai/test_validators.py::test_password_strength_specification[12345678-medium] PASSED [ 42%]
-test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [ 45%]
-test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [ 47%]
-test_check_staff.py::test_u2_reused_id_for_another_person_is_found PASSED [ 50%]
-test_check_staff.py::test_u2_same_id_and_same_person_is_not_a_collision PASSED [ 52%]
-test_check_staff.py::test_completeness_finds_required_placeholder PASSED [ 55%]
-test_check_staff.py::test_completeness_finds_documented_placeholder_variants[-] PASSED [ 57%]
-test_check_staff.py::test_completeness_finds_documented_placeholder_variants[0] PASSED [ 60%]
-test_check_staff.py::test_completeness_finds_documented_placeholder_variants[\u043c\u044d\u0434\u044d\u044d\u043b\u044d\u043b \u0431\u0430\u0439\u0445\u0433\u04af\u0439] PASSED [ 62%]
-test_check_staff.py::test_completeness_finds_documented_placeholder_variants[\u0431\u0430\u0439\u0445\u0433\u04af\u0439] PASSED [ 65%]
-test_check_staff.py::test_completeness_allows_empty_optional_fields PASSED [ 67%]
-test_check_staff.py::test_validity_finds_malformed_email_phone_and_future_hire_date PASSED [ 70%]
-test_check_staff.py::test_validity_allows_optional_empty_values_and_valid_room_suffix PASSED [ 72%]
-test_check_staff.py::test_validity_rejects_non_calendar_date PASSED      [ 75%]
-test_check_staff.py::test_validity_rejects_email_with_empty_domain_label PASSED [ 77%]
-test_check_staff.py::test_consistency_finds_latin_name_and_unknown_controlled_value PASSED [ 80%]
-test_check_staff.py::test_consistency_finds_extra_name_spaces PASSED     [ 82%]
-test_check_staff.py::test_consistency_allows_cyrillic_hyphenated_name_and_controls PASSED [ 85%]
-test_check_staff.py::test_accuracy_finds_unknown_unit_and_mismatched_unit_name PASSED [ 87%]
-test_check_staff.py::test_accuracy_accepts_reference_match PASSED        [ 90%]
-test_check_staff.py::test_timeliness_flags_only_dates_before_cutoff PASSED [ 92%]
-test_check_staff.py::test_timeliness_does_not_duplicate_invalid_date_finding PASSED [ 95%]
-test_check_staff.py::test_k_anonymity_returns_only_singleton_combinations PASSED [ 97%]
-test_check_staff.py::test_k_anonymity_has_no_singletons_for_repeated_combinations PASSED [100%]
+tests_ai\test_check_data.py ..                                           [  5%]
+tests_ai\test_validators.py ...............                              [ 42%]
+test_check_staff.py .......................                              [100%]
 
-============================= 40 passed in 0.08s ==============================
+============================= 40 passed in 0.10s ==============================
 EXIT_CODE=0

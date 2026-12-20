@@ -1,8 +1,4 @@
 ============================= test session starts =============================
-platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- <redacted-user-profile>/.copilot\repos\lab14-ai-qa\.venv\Scripts\python.exe
-cachedir: .pytest_cache
-rootdir: <redacted-user-profile>/.copilot\repos\lab14-ai-qa
-configfile: pyproject.toml
 collecting ... collected 15 items
 
 tests_ai/test_validators.py::test_email_specification[user@example.com-True] PASSED [  6%]
@@ -127,5 +123,5 @@ FAILED tests_ai/test_validators.py::test_email_specification[@example.com-False]
 FAILED tests_ai/test_validators.py::test_email_specification[user@@example.com-False]
 FAILED tests_ai/test_validators.py::test_email_specification[user@example-False]
 FAILED tests_ai/test_validators.py::test_email_specification[user@TEST.COM-False]
-======================== 4 failed, 11 passed in 0.13s =========================
+======================== 4 failed, 11 passed in 0.11s =========================
 EXIT_CODE=1
