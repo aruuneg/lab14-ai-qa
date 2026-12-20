@@ -12,6 +12,7 @@ from validators import is_valid_email, password_strength
         ("userexample.com", False),
         ("user@@example.com", False),
         ("user@example", False),
+        ("a@.com", False),
         ("user@test.com", False),
         ("user@TEST.COM", False),
         ("user@test.com.evil", True),
