@@ -204,4 +204,5 @@ def run(staff_path, units_path):
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         sys.exit("Хэрэглээ: python check_staff.py staff.csv units.csv")
+    sys.stdout.reconfigure(encoding="utf-8")
     run(sys.argv[1], sys.argv[2])
