@@ -1,0 +1,21 @@
+user_id,name,email,age,phone
+U001,Fictional User 001,user001@example.test,22,2025550100
+U002,Fictional User 002,user002@example.test,23,2025550101
+U003,Fictional User 003,user003@example.test,24,2025550102
+U004,Fictional User 004,user004@example.test,25,2025550103
+U005,Fictional User 005,user005@example.test,26,2025550104
+U006,Fictional User 006,user006@example.test,27,2025550105
+U007,Fictional User 007,user007@example.test,28,2025550106
+U008,Fictional User 008,user008@example.test,29,2025550107
+U009,Fictional User 009,user009@example.test,30,2025550108
+U010,Fictional User 010,user010@example.test,31,2025550109
+U011,Fictional User 011,user011@example.test,32,2025550110
+U012,Fictional User 012,user012@example.test,33,2025550111
+U013,Fictional User 013,user013@example.test,34,2025550112
+U014,Fictional User 014,user014@example.test,35,2025550113
+U015,Fictional User 015,user015@example.test,36,2025550114
+U016,Fictional User 016,user016@example.test,37,2025550115
+U017,Fictional User 017,user017@example.test,38,2025550116
+U018,Fictional User 018,user018@example.test,39,2025550117
+U019,Fictional User 019,user019@example.test,40,2025550118
+U020,Fictional User 020,user020@example.test,41,2025550119
