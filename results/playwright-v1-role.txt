@@ -1,0 +1,11 @@
+
+> test
+> playwright test --project=chromium --grep=semantic role locator
+
+
+Running 1 test using 1 worker
+
+  ok 1 [chromium] › tests_pw\login.spec.ts:22:5 › semantic role locator — demo-v1.html (184ms)
+
+  1 passed (1.8s)
+EXIT_CODE=0

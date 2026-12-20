@@ -11,4 +11,4 @@ starter.zip
 .DS_Store
 .idea/
 .vscode/
-# package-lock.json-ыг БҮҮ нэм — npm ci түүнгүйгээр ажиллахгүй
+# package-lock.json is generated and tracked for reproducible npm ci installs.

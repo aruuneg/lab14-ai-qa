@@ -1,0 +1,11 @@
+
+> test
+> playwright test --project=chromium --grep=legacy id locator
+
+
+Running 1 test using 1 worker
+
+  ok 1 [chromium] › tests_pw\login.spec.ts:12:5 › legacy id locator — demo-v1.html (313ms)
+
+  1 passed (2.4s)
+EXIT_CODE=0

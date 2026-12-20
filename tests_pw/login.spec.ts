@@ -9,10 +9,17 @@ const pageUrl = (name: string) => pathToFileURL(path.resolve(__dirname, '..', na
 //   DEMO=demo-v2.html npx playwright test
 const DEMO = process.env.DEMO ?? 'demo-v1.html';
 
-test(`id локатор — ${DEMO}`, async ({ page }) => {
+test(`legacy id locator — ${DEMO}`, async ({ page }) => {
   await page.goto(pageUrl(DEMO));
   await page.locator('#loginBtn').click();
 });
 
-// TODO Ажил 3: AI-ийн санал болгосон (self-healing) локатортой тест
-// TODO Ажил 3: getByRole('button', { name: 'Нэвтрэх' }) семантик локатортой тест
+test(`AI-healed locator candidate — ${DEMO}`, async ({ page }) => {
+  await page.goto(pageUrl(DEMO));
+  await page.locator('form button[type="submit"]').click();
+});
+
+test(`semantic role locator — ${DEMO}`, async ({ page }) => {
+  await page.goto(pageUrl(DEMO));
+  await page.getByRole('button', { name: 'Нэвтрэх' }).click();
+});

@@ -1,0 +1,11 @@
+
+> test
+> playwright test --project=chromium --grep=AI-healed locator candidate
+
+
+Running 1 test using 1 worker
+
+  ok 1 [chromium] › tests_pw\login.spec.ts:17:5 › AI-healed locator candidate — demo-v2.html (196ms)
+
+  1 passed (1.8s)
+EXIT_CODE=0

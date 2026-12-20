@@ -1,0 +1,39 @@
+
+> test
+> playwright test --project=chromium --grep=legacy id locator
+
+
+Running 1 test using 1 worker
+
+  x  1 [chromium] › tests_pw\login.spec.ts:12:5 › legacy id locator — demo-v2.html (10.2s)
+
+
+  1) [chromium] › tests_pw\login.spec.ts:12:5 › legacy id locator — demo-v2.html ───────────────────
+
+    TimeoutError: locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator('#loginBtn')
+
+
+      12 | test(`legacy id locator — ${DEMO}`, async ({ page }) => {
+      13 |   await page.goto(pageUrl(DEMO));
+    > 14 |   await page.locator('#loginBtn').click();
+         |                                   ^
+      15 | });
+      16 |
+      17 | test(`AI-healed locator candidate — ${DEMO}`, async ({ page }) => {
+        at <redacted-user-profile>/.copilot\repos\lab14-ai-qa\tests_pw\login.spec.ts:14:35
+
+    Error Context: test-results\login-legacy-id-locator-—-demo-v2-html-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\login-legacy-id-locator-—-demo-v2-html-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\login-legacy-id-locator-—-demo-v2-html-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests_pw\login.spec.ts:12:5 › legacy id locator — demo-v2.html ────────────────────
+EXIT_CODE=1
