@@ -7,10 +7,11 @@ remote was configured and nothing was published.
 ## Run on Windows
 
 ```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install pytest
-python -m pytest -v
+$python = "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"
+& $python -m venv .venv
+$venvPython = ".\.venv\Scripts\python.exe"
+& $venvPython -m pip install pytest
+& $venvPython -m pytest -v
 
 npm ci
 npx playwright install chromium
@@ -18,14 +19,14 @@ $env:DEMO = "demo-v1.html"
 npm test -- --project=chromium
 
 node generate_users.js
-python check_data.py users.csv
-python check_data.py users-bad.csv  # expected to report six seeded issues
-python check_staff.py staff.csv units.csv
+& $venvPython check_data.py users.csv
+& $venvPython check_data.py users-bad.csv  # expected to report six seeded issues
+& $venvPython check_staff.py staff.csv units.csv
 ```
 
 `package-lock.json` was generated from the pinned `package.json` dependency so
-`npm ci` works reproducibly. Python and pytest are local setup requirements;
-the Python virtual environment is ignored by Git.
+`npm ci` works reproducibly. Replace the Python executable path if Python 3.12
+is installed elsewhere. The virtual environment is ignored by Git.
 
 ## Task 1–2: validator specification and implementation
 
